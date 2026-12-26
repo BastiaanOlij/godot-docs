@@ -29,17 +29,17 @@ Properties
 .. table::
    :widths: auto
 
-   +---------------------------+---------------------------------------------------------------+--------------+
-   | :ref:`float<class_float>` | :ref:`bias<class_ConeTwistJoint3D_property_bias>`             | ``0.3``      |
-   +---------------------------+---------------------------------------------------------------+--------------+
-   | :ref:`float<class_float>` | :ref:`relaxation<class_ConeTwistJoint3D_property_relaxation>` | ``1.0``      |
-   +---------------------------+---------------------------------------------------------------+--------------+
-   | :ref:`float<class_float>` | :ref:`softness<class_ConeTwistJoint3D_property_softness>`     | ``0.8``      |
-   +---------------------------+---------------------------------------------------------------+--------------+
-   | :ref:`float<class_float>` | :ref:`swing_span<class_ConeTwistJoint3D_property_swing_span>` | ``0.785398`` |
-   +---------------------------+---------------------------------------------------------------+--------------+
-   | :ref:`float<class_float>` | :ref:`twist_span<class_ConeTwistJoint3D_property_twist_span>` | ``3.14159``  |
-   +---------------------------+---------------------------------------------------------------+--------------+
+   +---------------------------+---------------------------------------------------------------+---------------+
+   | :ref:`float<class_float>` | :ref:`bias<class_ConeTwistJoint3D_property_bias>`             | ``0.3``       |
+   +---------------------------+---------------------------------------------------------------+---------------+
+   | :ref:`float<class_float>` | :ref:`relaxation<class_ConeTwistJoint3D_property_relaxation>` | ``1.0``       |
+   +---------------------------+---------------------------------------------------------------+---------------+
+   | :ref:`float<class_float>` | :ref:`softness<class_ConeTwistJoint3D_property_softness>`     | ``0.8``       |
+   +---------------------------+---------------------------------------------------------------+---------------+
+   | :ref:`float<class_float>` | :ref:`swing_span<class_ConeTwistJoint3D_property_swing_span>` | ``0.7853982`` |
+   +---------------------------+---------------------------------------------------------------+---------------+
+   | :ref:`float<class_float>` | :ref:`twist_span<class_ConeTwistJoint3D_property_twist_span>` | ``3.1415927`` |
+   +---------------------------+---------------------------------------------------------------+---------------+
 
 .. rst-class:: classref-reftable-group
 
@@ -49,6 +49,10 @@ Methods
 .. table::
    :widths: auto
 
+   +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_force<class_ConeTwistJoint3D_method_get_applied_force>`\ (\ ) |const|                                                               |
+   +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | :ref:`float<class_float>` | :ref:`get_applied_torque<class_ConeTwistJoint3D_method_get_applied_torque>`\ (\ ) |const|                                                             |
    +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
    | :ref:`float<class_float>` | :ref:`get_param<class_ConeTwistJoint3D_method_get_param>`\ (\ param\: :ref:`Param<enum_ConeTwistJoint3D_Param>`\ ) |const|                            |
    +---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -68,7 +72,7 @@ Enumerations
 
 .. rst-class:: classref-enumeration
 
-enum **Param**:
+enum **Param**: :ref:`🔗<enum_ConeTwistJoint3D_Param>`
 
 .. _class_ConeTwistJoint3D_constant_PARAM_SWING_SPAN:
 
@@ -141,7 +145,7 @@ Property Descriptions
 
 .. rst-class:: classref-property
 
-:ref:`float<class_float>` **bias** = ``0.3``
+:ref:`float<class_float>` **bias** = ``0.3`` :ref:`🔗<class_ConeTwistJoint3D_property_bias>`
 
 .. rst-class:: classref-property-setget
 
@@ -160,7 +164,7 @@ The higher, the faster.
 
 .. rst-class:: classref-property
 
-:ref:`float<class_float>` **relaxation** = ``1.0``
+:ref:`float<class_float>` **relaxation** = ``1.0`` :ref:`🔗<class_ConeTwistJoint3D_property_relaxation>`
 
 .. rst-class:: classref-property-setget
 
@@ -177,7 +181,7 @@ Defines, how fast the swing- and twist-speed-difference on both sides gets synce
 
 .. rst-class:: classref-property
 
-:ref:`float<class_float>` **softness** = ``0.8``
+:ref:`float<class_float>` **softness** = ``0.8`` :ref:`🔗<class_ConeTwistJoint3D_property_softness>`
 
 .. rst-class:: classref-property-setget
 
@@ -194,7 +198,7 @@ The ease with which the joint starts to twist. If it's too low, it takes more fo
 
 .. rst-class:: classref-property
 
-:ref:`float<class_float>` **swing_span** = ``0.785398``
+:ref:`float<class_float>` **swing_span** = ``0.7853982`` :ref:`🔗<class_ConeTwistJoint3D_property_swing_span>`
 
 .. rst-class:: classref-property-setget
 
@@ -217,7 +221,7 @@ If below 0.05, this behavior is locked.
 
 .. rst-class:: classref-property
 
-:ref:`float<class_float>` **twist_span** = ``3.14159``
+:ref:`float<class_float>` **twist_span** = ``3.1415927`` :ref:`🔗<class_ConeTwistJoint3D_property_twist_span>`
 
 .. rst-class:: classref-property-setget
 
@@ -237,11 +241,39 @@ Twist is locked if below 0.05.
 Method Descriptions
 -------------------
 
+.. _class_ConeTwistJoint3D_method_get_applied_force:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_force**\ (\ ) |const| :ref:`🔗<class_ConeTwistJoint3D_method_get_applied_force>`
+
+Returns the magnitude of the force applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
+.. _class_ConeTwistJoint3D_method_get_applied_torque:
+
+.. rst-class:: classref-method
+
+:ref:`float<class_float>` **get_applied_torque**\ (\ ) |const| :ref:`🔗<class_ConeTwistJoint3D_method_get_applied_torque>`
+
+Returns the magnitude of the torque applied to satisfy this joint. Returns ``0.0`` if the joint is not yet connected to two bodies.
+
+\ **Note:** Only supported when using Jolt Physics.
+
+.. rst-class:: classref-item-separator
+
+----
+
 .. _class_ConeTwistJoint3D_method_get_param:
 
 .. rst-class:: classref-method
 
-:ref:`float<class_float>` **get_param**\ (\ param\: :ref:`Param<enum_ConeTwistJoint3D_Param>`\ ) |const|
+:ref:`float<class_float>` **get_param**\ (\ param\: :ref:`Param<enum_ConeTwistJoint3D_Param>`\ ) |const| :ref:`🔗<class_ConeTwistJoint3D_method_get_param>`
 
 Returns the value of the specified parameter.
 
@@ -253,11 +285,12 @@ Returns the value of the specified parameter.
 
 .. rst-class:: classref-method
 
-|void| **set_param**\ (\ param\: :ref:`Param<enum_ConeTwistJoint3D_Param>`, value\: :ref:`float<class_float>`\ )
+|void| **set_param**\ (\ param\: :ref:`Param<enum_ConeTwistJoint3D_Param>`, value\: :ref:`float<class_float>`\ ) :ref:`🔗<class_ConeTwistJoint3D_method_set_param>`
 
 Sets the value of the specified parameter.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
+.. |required| replace:: :abbr:`required (This method is required to be overridden when extending its base class.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`
 .. |vararg| replace:: :abbr:`vararg (This method accepts any number of arguments after the ones described here.)`
 .. |constructor| replace:: :abbr:`constructor (This method is used to construct a type.)`
